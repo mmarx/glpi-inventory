@@ -18,13 +18,13 @@
 }:
 perlPackages.buildPerlPackage rec {
   pname = "glpi-agent";
-  version = "1.17";
+  version = "1.21";
 
   src = fetchFromGitHub {
     owner = "glpi-project";
     repo = "glpi-agent";
     rev = "${version}";
-    hash = "sha256-ug3/ullvEn98UUg4fzDQl5PjVFlbgbaIiz0tuWz9XeA=";
+    hash = "sha256-Sl1ozAUvRUHHjxFSYXdOVS93x/AU0Ldg5dFQfMTHylI=";
   };
 
   patches = [
@@ -37,9 +37,11 @@ perlPackages.buildPerlPackage rec {
     patchShebangs bin
 
     substituteInPlace "lib/GLPI/Agent/Tools/Linux.pm" \
-      --replace /sbin/ip ${iproute2}/sbin/ip
+      --replace-fail /sbin/ip ${iproute2}/sbin/ip
     substituteInPlace "lib/GLPI/Agent/Task/Inventory/Linux/Networks.pm" \
-      --replace /sbin/ip ${iproute2}/sbin/ip
+      --replace-fail /sbin/ip ${iproute2}/sbin/ip
+    substituteInPlace "t/tasks/inventory/linux/networks.t" \
+      --replace-fail /sbin/ip ${iproute2}/sbin/ip
   '';
 
   buildTools = [ ];
